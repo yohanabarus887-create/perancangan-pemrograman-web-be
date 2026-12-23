@@ -9,7 +9,6 @@ async function bootstrap() {
 
   app.use(helmet());
 
-  // asal yang diizinkan, boleh lebih dari satu dipisah koma
   const corsOrigin = process.env.CORS_ORIGIN?.split(',').map((o) => o.trim());
   app.enableCors({ origin: corsOrigin ?? 'http://localhost:5173' });
 
@@ -22,7 +21,6 @@ async function bootstrap() {
   );
   app.useGlobalFilters(new HttpExceptionFilter());
 
-  // Render menyuntikkan nomor port lewat environment variable
   const port = process.env.PORT ?? 3001;
   await app.listen(port);
 }
